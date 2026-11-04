@@ -1,15 +1,6 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#3a9bff"></head><body>
 <title>Turbo Retro</title>
-<style>
-@font-face{font-family:'Bungee';src:url(fonts/bungee-latin-ext-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Bungee';src:url(fonts/bungee-latin-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-ext-600-normal.woff2) format('woff2');font-weight:600;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-600-normal.woff2) format('woff2');font-weight:600}
-@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-ext-800-normal.woff2) format('woff2');font-weight:800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');font-weight:800}
-@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-ext-900-normal.woff2) format('woff2');font-weight:900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';src:url(fonts/nunito-latin-900-normal.woff2) format('woff2');font-weight:900}
-</style>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: full-bleed 3D canvas; glassy Googie-style panels float over the Retroville sky */
 :root{
@@ -330,1075 +321,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
 #bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
 </style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
 <style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-<style id="menuLS">
-/* Yatay ekran menüsü: araç ortada görünür, panel sağa; OYNA butonu sol altta sabit */
-@media (orientation:landscape) and (min-width:600px){
-  #menu{justify-content:flex-start;align-items:stretch;padding:0}
-  #menu .logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);margin:0;white-space:nowrap;z-index:1}
-  #menu .logo b{display:inline-block;font-size:clamp(28px,8.5vh,64px)}#menu .logo .l2{margin-left:.25em}
-  #menu .logo small{display:none}
-  #menu .card{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 62px);width:min(320px,36vw);max-height:calc(100vh - 74px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,28,72,.82);padding:12px;gap:8px}
-  #menu .hint{display:none}
-  #menu #pname{font-size:16px;padding:9px 12px}
-  #menu .lbl{font-size:10px}
-  #menu #startBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));width:min(270px,34vw);z-index:6;font-size:22px;padding:13px}
-}
-@media (orientation:landscape) and (max-height:560px){#menu .bestline{display:none}#menu .card{gap:6px}}
-/* 844x390 gibi alçak yatay ekran: panel sağ üst köşeye sıkışır (ses butonunun altında), araç/karakter sol-ortada açık kalır, OYNA sol altta görünür */
-@media (orientation:landscape) and (min-width:600px) and (max-height:480px){
-  #menu .card{width:clamp(198px,27vw,222px);padding:8px;gap:5px;top:calc(env(safe-area-inset-top,0px) + 62px);max-height:calc(100vh - 70px);background:rgba(12,28,72,.78)}
-  #menu .lvlrow{font-size:11px;gap:6px}#menu .lvlrow span{font-size:10px}
-  #menu #pname{font-size:15px;padding:6px 10px}#menu .lbl{font-size:9px;margin:0}
-  #menu .ghost{font-size:9.5px;padding:6px 2px;letter-spacing:0;white-space:normal;line-height:1.15;min-height:0}
-  #menu .row{gap:5px}#menu .pill{padding:3px 7px;font-size:12px}
-  #menu #startBtn{width:min(236px,30vw);font-size:20px;padding:11px}
-  #menu .logo b{font-size:clamp(24px,7.5vh,48px)}
-}
-</style>
-<style id="bossFix">/* boss barı UFO'yu örtmesin: alt orta, tıklamaz */
-#bossBar{position:fixed;left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;width:min(280px,42vw);z-index:6;pointer-events:none}
-</style>
-<style id="hudFix">.boxes{background:rgba(8,16,40,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:12px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}.boxes .k{text-shadow:0 1px 3px #000;font-weight:800}</style>
-</head><body>
+<style id="colCss">.gcols{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.gcols[hidden]{display:none}.gcols i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.7);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.35)}.gcols i.on{outline:3px solid #ffd23f;outline-offset:1px}</style>
+<style id="hdrFix">#garFix{background:linear-gradient(#ff6a5a,#d62828)!important;border:1px solid #fff!important;color:#fff!important;font-weight:900}.ghead{flex-wrap:wrap;row-gap:8px}.ghead>.ghost:first-child{white-space:nowrap;background:linear-gradient(#ffd23f,#ff9f1c);color:#2a1a00;border:2px solid #fff;box-shadow:0 3px 0 #b86a00,0 4px 10px rgba(0,0,0,.35);font-size:15px;padding:11px 18px;font-weight:900}@media (max-width:560px){.ghead .row{flex:1 0 100%;justify-content:center}.ghead .gtitle{flex:1;text-align:center}#garage .gtitle{font-size:26px}}</style>
+<style id="hdrFix">.exitrow{display:flex;justify-content:center;margin-top:14px}#garFix.exitbtn{position:static;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;letter-spacing:.08em;padding:7px 16px;border-radius:999px;cursor:pointer;opacity:.9}#garFix{background:linear-gradient(#ff6a5a,#d62828)!important;border:1px solid #fff!important;color:#fff!important;font-weight:900}.ghead{flex-wrap:wrap;row-gap:8px}.ghead>.ghost:first-child{white-space:nowrap;background:linear-gradient(#ffd23f,#ff9f1c);color:#2a1a00;border:2px solid #fff;box-shadow:0 3px 0 #b86a00,0 4px 10px rgba(0,0,0,.35);font-size:15px;padding:11px 18px;font-weight:900}@media (max-width:560px){.ghead .row{flex:1 0 100%;justify-content:center}.ghead .gtitle{flex:1;text-align:center}#garage .gtitle{font-size:26px}}</style>
+<style id="hdrFix">#menu .card .msel,#menu .card .hint{display:none!important}.exitrow{display:flex;justify-content:center;margin-top:14px}#garFix.exitbtn{position:static;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;letter-spacing:.08em;padding:7px 16px;border-radius:999px;cursor:pointer;opacity:.9}#garFix{background:linear-gradient(#ff6a5a,#d62828)!important;border:1px solid #fff!important;color:#fff!important;font-weight:900}.ghead{flex-wrap:wrap;row-gap:8px}.ghead>.ghost:first-child{white-space:nowrap;background:linear-gradient(#ffd23f,#ff9f1c);color:#2a1a00;border:2px solid #fff;box-shadow:0 3px 0 #b86a00,0 4px 10px rgba(0,0,0,.35);font-size:15px;padding:11px 18px;font-weight:900}@media (max-width:560px){.ghead .row{flex:1 0 100%;justify-content:center}.ghead .gtitle{flex:1;text-align:center}#garage .gtitle{font-size:26px}}</style>
+<style id="hdrFix">#garage .gdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.25}#menu .card .msel,#menu .card .hint{display:none!important}.exitrow{display:flex;justify-content:center;margin-top:14px}#garFix.exitbtn{position:static;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;letter-spacing:.08em;padding:7px 16px;border-radius:999px;cursor:pointer;opacity:.9}#garFix{background:linear-gradient(#ff6a5a,#d62828)!important;border:1px solid #fff!important;color:#fff!important;font-weight:900}.ghead{flex-wrap:wrap;row-gap:8px}.ghead>.ghost:first-child{white-space:nowrap;background:linear-gradient(#ffd23f,#ff9f1c);color:#2a1a00;border:2px solid #fff;box-shadow:0 3px 0 #b86a00,0 4px 10px rgba(0,0,0,.35);font-size:15px;padding:11px 18px;font-weight:900}@media (max-width:560px){.ghead .row{flex:1 0 100%;justify-content:center}.ghead .gtitle{flex:1;text-align:center}#garage .gtitle{font-size:26px}}</style>
 <canvas id="c"></canvas>
 <canvas id="fx"></canvas>
 <div id="vig"></div>
@@ -1411,7 +339,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
     <div class="lvlrow"><b id="mLvl">SEVİYE 1</b><div class="xpbar"><i id="mXp"></i></div><span id="mXpT">0 / 100</span></div>
     <label class="lbl" for="pname">Sürücü Adı</label>
     <input id="pname" maxlength="14" placeholder="Pilot adını yaz" autocomplete="off" spellcheck="false">
-    <button class="big" id="startBtn">OYNA / START</button>
+    <button class="big" id="startBtn">OYNA</button>
     <div class="row"><button class="ghost party" id="worldBtn">🌍 DÜNYA</button><button class="ghost party" id="partyBtn">👥 ONLINE OYUN</button></div>
     <div class="row"><button class="ghost party qbtn" id="questBtn">📋 GÖREVLER<em class="dot" id="qDot" hidden></em></button><button class="ghost party" id="achBtn">🏆 BAŞARIMLAR</button></div>
     <button class="ghost party" id="quizBtn">🕌 BİLGİ YARIŞMASI</button>
@@ -1422,6 +350,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
     <div class="bestline msel"><span>SÜRÜCÜ</span><b id="mChar">Yumru</b></div><div class="bestline msel"><span>AKSESUAR</span><b id="mAcc">—</b></div>
     <div class="bestline"><span>EN İYİ MESAFE</span><b id="mBest">0 m</b></div>
     <p class="hint">Sağa-sola kaydır: şerit. Yukarı kaydır: kısa uçuş. Yoldaki ⚡ yıldırımları topla, sonra basılı tut: Turbo (her yıldırım 3 sn). Havadaki yakıt kutularını topla. 🌈 Gökkuşağı yoluna gir: +100 altın, +10 elmas, +15 mor kristal! 🔮 Mor kristallerle sürücü al. Portaldan geçince araç ⇄ robot! Kavşakta hangi şeritteysen o yola saparsın.</p>
+    <div class="exitrow"><button id="garFix" class="exitbtn"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M10 2v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M5.2 5.6a6.5 6.5 0 1 0 9.6 0" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>ÇIKIŞ</button></div>
   </div>
 </div>
 
@@ -1434,7 +363,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
   <div class="gpanel">
     <div class="gtabs"><button id="tabV" class="on">ARAÇLAR</button><button id="tabC">SÜRÜCÜ</button><button id="tabA">AKSESUAR</button></div>
     <div class="gtop">
-      <div class="gtext"><div class="gname" id="gName">—</div><div class="gdesc" id="gDesc"></div></div>
+      <div class="gtext"><div class="gname" id="gName">—</div><div class="gdesc" id="gDesc"></div><div class="gcols" id="gCols"></div></div>
       <div class="gside"><button class="ghost" id="gForm">ROBOT ⇄</button><button class="ghost" id="gBack2">‹ Menü</button></div>
     </div>
     <div class="gmoney"><div><span id="gWalletL">ALTININ</span><b id="gGold2">0</b></div><div><span>FİYAT</span><b id="gPrice">—</b></div></div>
@@ -1589,7 +518,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 </div>
 
 <button id="sndBtn" class="pill" aria-label="Ses"></button>
-<button id="garFix" class="pill garfix"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 9.5 10 4l7 5.5V17H3z" fill="none" stroke="#ffcf3f" stroke-width="2" stroke-linejoin="round"/><rect x="6.5" y="11" width="7" height="6" fill="#ffcf3f"/></svg>GARAJ</button>
 
 <script src="three.min.js"></script>
 <script src="peerjs.min.js"></script>
@@ -1630,7 +558,7 @@ const CHARS=[
  {id:'zobi',name:'Gorfi',desc:'Neşeli uzaylı Gorfi. Altınları çok uzaktan çeker, +1 kalp.',price:15,spd:1.03,eco:1,armor:1,mag:1.6,bonus:'MIKNATIS +%60 · +1 KALP'}
 ];
 const chById=id=>CHARS.find(c=>c.id===id)||CHARS[0];
-const DRV_NOTE=' Aracı o kullanır; robot modunda robotun içinde kalır. Mor kristalle alınır.';
+const DRV_NOTE=' · Kristalle alınır.';
 // accessories: one per slot, shared by every character
 const ACCS=[
  {id:'kulaklik',name:'Kulaklık',slot:'ears',price:10,desc:'Kırmızı-siyah stüdyo kulaklığı.'},
@@ -1689,11 +617,13 @@ const DPRMIN=Math.min(DPR0,1.5);let dprNow=Math.min(DPR0,2);R.setPixelRatio(dprN
 // FPS düşerse çözünürlüğü kademeli azalt
 const perf={t:0,n:0,slow:0};
 function perfTick(dt){perf.t+=dt;perf.n++;if(perf.t<2)return;const fps=perf.n/perf.t;perf.t=0;perf.n=0;
+  if(fps<28&&!shadowOff&&dprNow<=DPRMIN&&(state==='race')){shadowOff=true;sun.castShadow=false;playerRoot.traverse(o=>{if(o.isMesh)o.castShadow=false;});}
   if(fps<40&&dprNow>DPRMIN&&(state==='race'||state==='world')){perf.slow++;if(perf.slow>=3){perf.slow=0;dprNow=Math.max(DPRMIN,dprNow-.25);R.setPixelRatio(dprNow);try{resize();}catch(e){}}}else perf.slow=0;}
 function warmTex(t){try{if(R.initTexture)R.initTexture(t);}catch(e){}return t;}
 function prewarm(root){const hid=[];root.traverse(o=>{if(!o.visible){o.visible=true;hid.push(o);}});try{R.compile(scene,cam);}catch(e){}for(const o of hid)o.visible=false;}
 R.outputEncoding=THREE.sRGBEncoding;
 R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.12;
+try{R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;}catch(e){}
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(62,1,.5,1000);
 const C=h=>new THREE.Color(h).convertSRGBToLinear();
@@ -1706,9 +636,12 @@ const ramp=d=>d<160?0:Math.min(1,(d-160)/450);
 let forks=[],tunnels=[];
 // tüneller: önce birden aşağı dalış, sonra yukarı tırmanış; içeride sağa-sola kıvrılır
 const smo=t=>t<=0?0:t>=1?1:t*t*(3-2*t),TPRE=150,TH0=13;
-function roadH(d){for(let i=0;i<tunnels.length;i++){const t=tunnels[i];if(d>t.d0-TPRE&&d<t.d1){if(d<=t.d0)return TH0*smo((d-(t.d0-TPRE))/TPRE);const x=(d-t.d0)/(t.d1-t.d0);
+const CAVEH=18,CAVER=30;
+function roadH(d){for(let i=0;i<tunnels.length;i++){const t=tunnels[i];
+    if(t.cave){if(d<=t.d0||d>=t.d1)continue;const dd=d-t.d0,L=t.d1-t.d0;return dd<30?0:dd<180?-CAVEH*smo((dd-30)/150):dd>L-200?-CAVEH*(1-smo((dd-(L-200))/200)):-CAVEH;}
+    if(d>t.d0-TPRE&&d<t.d1){if(d<=t.d0)return TH0*smo((d-(t.d0-TPRE))/TPRE);const x=(d-t.d0)/(t.d1-t.d0);
     if(x<.3){const k=x/.3;return TH0*(1-(1-(1-k)*(1-k)));}if(x<.65)return 10*smo((x-.3)/.35);return 10*(1-smo((x-.65)/.35));}}return 0;}
-function tunCeil(d,u){for(const t of tunnels)if(d>t.d0-120&&d<t.d1+6){const dd=Math.max(t.d0+.1,Math.min(t.d1-.1,d)),uu=Math.min(Math.abs(u),11),w=Math.max(0,Math.min(1,(t.d0-18-d)/102));return roadH(dd)+Math.sqrt(14.5*14.5-uu*uu)-.3-2.4+5*w*w;}return Infinity;}
+function tunCeil(d,u){for(const t of tunnels)if(d>t.d0-120&&d<t.d1+6){const dd=Math.max(t.d0+.1,Math.min(t.d1-.1,d)),R=t.cave?CAVER:14.5,uu=Math.min(Math.abs(u),t.cave?20:11),w=Math.max(0,Math.min(1,(t.d0-18-d)/102));return roadH(dd)+Math.sqrt(R*R-uu*uu)-.3-2.4+5*w*w;}return Infinity;}
 function tunW(d){for(let i=0;i<tunnels.length;i++){const t=tunnels[i];if(d>t.d0&&d<t.d1){const x=(d-t.d0)/(t.d1-t.d0);return 22*Math.sin(PI*2*1.5*x)*Math.pow(Math.sin(PI*x),2);}}return 0;}
 const FF=x=>{if(x<=0)return 0;if(x>=FL)return FS;const t=x/FL;return FS*t*t*(3-2*t);};
 function cfE(d,ex){let v=ramp(d)*(55*Math.sin(d/240)+22*Math.sin(d/97+1.3))+(tunnels.length?tunW(d):0);for(let i=0;i<forks.length;i++)v+=forks[i].dir*FF(d-forks[i].J);if(ex)v+=ex.dir*FF(d-ex.J);return v;}
@@ -1733,6 +666,9 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),skyMat); sky.render
 scene.fog=new THREE.Fog(0xffffff,110,560);
 const hemi=new THREE.HemisphereLight(0xffffff,0x3a7a30,.5); scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,1.5); scene.add(sun); scene.add(sun.target);
+try{sun.castShadow=true;sun.shadow.mapSize.set(LITE?1024:2048,LITE?1024:2048);{const sc=sun.shadow.camera;sc.left=-26;sc.right=26;sc.top=26;sc.bottom=-26;sc.near=20;sc.far=260;sc.updateProjectionMatrix();}sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;sun.shadow.radius=3;}catch(e){}
+let shadowOff=false,shadowT=0;
+function shadowTick(dt){if(shadowOff)return;shadowT-=dt;if(shadowT>0)return;shadowT=.7;playerRoot.traverse(o=>{if(o.isMesh&&!o.userData.noShadow){o.castShadow=true;}});}
 // soğuk dolgu/kontur ışığı (mobilde kapalı: ekstra ışık maliyeti)
 const rim=LITE?null:new THREE.DirectionalLight(0x9ec4ff,.35); if(rim){rim.position.set(-50,30,-70);scene.add(rim);}
 const pm=new THREE.PMREMGenerator(R);
@@ -1892,8 +828,22 @@ let _GH=null;function ghGeo(){if(_GH)return _GH;const sh=new THREE.Shape();sh.mo
   const q=new THREE.BufferGeometry();q.setAttribute('position',e.attributes.position);q.setAttribute('normal',e.attributes.normal);q.setAttribute('uv',e.attributes.uv);return _GH=q;}
 const _WG={};
 function wheelGeo(r,w,sg){const k=r+'_'+w+'_'+sg;if(_WG[k])return _WG[k];const L=[];
-  const add=(sx,sy,px,hex)=>{const q=G.cyl.clone();q.scale(sx,sy,sx);q.rotateZ(PI/2);q.translate(px,0,0);const n=q.attributes.position.count,c=new Float32Array(n*3),cc=C(hex);for(let i=0;i<n;i++){c[i*3]=cc.r;c[i*3+1]=cc.g;c[i*3+2]=cc.b;}q.setAttribute('color',new THREE.BufferAttribute(c,3));L.push(q);};
-  add(r,w,0,'#1b1b1f');add(r*.66,.05,sg*(w*.5+.005),'#dfe4ec');add(r*.46,.05,sg*(w*.5+.02),'#2a2d36');add(r*.18,.06,sg*(w*.5+.035),'#e9edf3');
+  const col=(q,hex)=>{const n=q.attributes.position.count,c=new Float32Array(n*3),cc=C(hex);for(let i=0;i<n;i++){c[i*3]=cc.r;c[i*3+1]=cc.g;c[i*3+2]=cc.b;}q.setAttribute('color',new THREE.BufferAttribute(c,3));return q;};
+  const fin=(q,hex)=>{q.rotateZ(PI/2);return col(q.index?q.toNonIndexed():q,hex);};
+  const hw=w/2,rr=Math.min(w*.32,r*.3);
+  // lastik: yuvarlatılmış omuzlu lathe profili (yan duvar + sırt)
+  {const P=[];P.push(new THREE.Vector2(r*.62,-hw*.92));P.push(new THREE.Vector2(r*.86,-hw*1.0));P.push(new THREE.Vector2(r-rr*.9,-hw));P.push(new THREE.Vector2(r-rr*.25,-hw*.84));P.push(new THREE.Vector2(r,-hw*.5));P.push(new THREE.Vector2(r,hw*.5));P.push(new THREE.Vector2(r-rr*.25,hw*.84));P.push(new THREE.Vector2(r-rr*.9,hw));P.push(new THREE.Vector2(r*.86,hw*1.0));P.push(new THREE.Vector2(r*.62,hw*.92));
+    const t=new THREE.LatheGeometry(P,22);L.push(fin(t,'#17171b'));}
+  // sırt tırtılları (blok dişleri)
+  {const N=14;for(let i=0;i<N;i++){const q=new THREE.BoxGeometry(r*.12,w*.8,r*.03);q.translate(0,0,r*.995);q.rotateY(i/N*PI*2);L.push(fin(q,'#0e0e11'));}}
+  const fx=sg*(hw+.004);
+  // jant: dış kenar (krom), koyu iç yuva, 5 kol, göbek, cıvata
+  {const rim=new THREE.CylinderGeometry(r*.64,r*.64,.04,22);rim.translate(0,-sg*(hw*.82),0);L.push(fin(rim,'#cfd6e2'));
+   const well=new THREE.CylinderGeometry(r*.5,r*.5,.05,22);well.translate(0,-sg*(hw*.84),0);L.push(fin(well,'#1d2028'));
+   for(let i=0;i<5;i++){const sp=new THREE.BoxGeometry(.05,.05,r*.5);sp.translate(0,0,r*.27);sp.rotateY(i/5*PI*2);sp.translate(0,-sg*(hw*.87),0);L.push(fin(sp,'#e3e8f0'));}
+   const hub=new THREE.CylinderGeometry(r*.17,r*.17,.07,16);hub.translate(0,-sg*(hw*.9),0);L.push(fin(hub,'#f1f4f8'));
+   const cap=new THREE.CylinderGeometry(r*.07,r*.07,.09,10);cap.translate(0,-sg*(hw*.92),0);L.push(fin(cap,'#4a5060'));
+   const br=new THREE.CylinderGeometry(r*.44,r*.44,.03,20);br.translate(0,-sg*(hw*.62),0);L.push(fin(br,'#7b8190'));}
   return _WG[k]=mergeG(L);}
 function trWheel(g,x,z,r,w){w=w||.36;const wg=new THREE.Group();wg.position.set(x,-1.25+r,z);g.add(wg);wg.add(new THREE.Mesh(wheelGeo(r,w,Math.sign(x||1)),trX().wh));(g.userData.wheels=g.userData.wheels||[]).push(wg);g.userData.wr=r;return wg;}
 // far/stop (kutu + parlama sprite) ve ışık huzmesi; plaka
@@ -2267,7 +1217,7 @@ const BUILD={
   for(const s of[-1,1]){part(v,G.box,sil,[s*.84,.9,.45],[.05,.05,1.9]);part(v,G.box,sil,[s*1.02,.42,.35],[.03,.04,1.7]);
     part(v,G.box,blk,[s*1.06,-.3,0],[.07,.2,3.8]);part(v,G.sphL,wl,[s*.78,.1,-2.24],[.34,.07,.06]);part(v,G.sphL,rl,[s*.8,.32,2.27],[.3,.05,.05]);
     part(v,G.box,pa,[s*1.02,.1,-.1],[.06,.3,1.0]);part(v,G.box,blk,[s*1.12,.5,-.6],[.1,.1,.2]);
-    for(const z of[-1.5,1.45]){part(v,G.cyl,blk,[s*.98,-.42,z],[.74,.3,.74],[0,0,PI/2]);part(v,G.cyl,sil,[s*1.1,-.42,z],[.46,.05,.46],[0,0,PI/2]);part(v,G.box,cy,[s*1.14,-.42,z],[.03,.28,.07],[0,0,0]);}}
+    for(const z of[-1.5,1.45]){const wm=new THREE.Mesh(wheelGeo(.4,.34,s),trX().wh);wm.position.set(s*1.0,-.42,z);v.add(wm);}}
   part(v,G.box,blk,[0,-.02,-2.26],[1.3,.26,.05]);part(v,G.box,blk,[0,-.3,-2.28],[1.9,.18,.18]);part(v,G.box,wl,[0,.07,-2.25],[1.7,.03,.03]);part(v,G.box,rl,[0,.34,2.26],[1.7,.04,.04]);
   part(v,G.box,sil,[0,-.04,-2.29],[.3,.12,.02]);part(v,G.box,blk,[0,-.3,2.3],[1.8,.2,.15]);
   part(v,G.under,M.under,[0,-.45,0],[1.7,2.9,1],[-PI/2,0,0]);J(v,[-.55,-.05,2.35]);J(v,[.55,-.05,2.35]);
@@ -2489,8 +1439,9 @@ function getChar(id,mini){const bag=mini?charMini:charFull;if(!bag[id]){const g=
 let driver=null;
 BUILD.ozel=()=>buildCustom(CUST);
 applyCustStats();
+const SDROP={turbo:0.22,komutan:0.65,roket:0.67,donusum:0.41,jet:0.6,sovalye:0.27,altin:0.28,buzjet:0.41,kanat:0.59,tork:0.32,ejder:0.75};
 function placeDriver(){if(driver){driver.visible=false;if(driver.parent)driver.parent.remove(driver);}
-  const s=SEAT[curId];if(!s||!cur){driver=null;return;}driver=getChar(selC,true);cur.veh.add(driver);driver.position.set(s[0],s[1],s[2]);driver.visible=true;}
+  const s=SEAT[curId];if(!s||!cur){driver=null;return;}driver=getChar(selC,true);cur.veh.add(driver);driver.position.set(s[0],s[1]-(SDROP[curId]||0),s[2]);driver.scale.setScalar(.88);driver.visible=true;}
 let charShown=null;
 // garage only: the driver stands next to the vehicle (characters never race on their own)
 function showChar(id){if(charShown)charShown.visible=false;charShown=null;if(driver)driver.visible=true;if(!id)return;
@@ -2515,7 +1466,7 @@ function updSparks(dt,on){
   spGeo.attributes.position.needsUpdate=true;spGeo.attributes.color.needsUpdate=true;}
 const pShadow=new THREE.Mesh(G.plane,trX().sh.clone());pShadow.material.map=trX().blobP;pShadow.material.opacity=.85;pShadow.rotation.order='YXZ';pShadow.rotation.x=-PI/2;pShadow.visible=false;scene.add(pShadow);
 const burstM=new THREE.Mesh(G.sph,M.burst);burstM.visible=false;playerRoot.add(burstM);playerRoot.add(rbGlow);
-const models={};let cur=null,curId='turbo',form='veh',transT=0,burstT=0;
+const models={};const VC=store.get('vcol',{});let cur=null,curId='turbo',form='veh',transT=0,burstT=0;
 const ROB_Y=1.15,ROB_S=1.0;
 // hip/shoulder pivots so robots can swing legs and arms while walking
 function rigRobot(r){r.updateMatrixWorld(true);const mk=(x,y)=>{const g=new THREE.Group();g.position.set(x,y,0);r.add(g);g.updateMatrixWorld(true);return g;};
@@ -2531,8 +1482,25 @@ function getModel(id){if(!models[id]){const m=BUILD[id](),cont=new THREE.Group()
 function setPose(fly){const r=cur.robIn;r.scale.setScalar(ROB_S);r.rotation.set(fly?-PI/2:0,0,0);r.position.set(0,fly?.35:ROB_Y*ROB_S,fly?.7:0);}
 function setVehicle(id,f,fly){
   if(cur){cur.veh.visible=cur.rob.visible=false;cur.veh.scale.setScalar(1);cur.rob.scale.setScalar(1);cur.veh.rotation.set(0,0,0);cur.rob.rotation.set(0,0,0);}
-  cur=getModel(id);curId=id;form=f||'veh';transT=0;cur.veh.visible=form==='veh';cur.rob.visible=form==='rob';setPose(!!fly);placeDriver();
+  cur=getModel(id);curId=id;form=f||'veh';transT=0;cur.veh.visible=form==='veh';cur.rob.visible=form==='rob';setPose(!!fly);placeDriver();applyColor(id);
 }
+
+// ---- araç rengi: gövde (en büyük doygun malzeme) hedef renge boyanır, diğer doygun parçalar aynı kaydırmayla eşlenir ----
+const VCOLS=[{k:'',n:'Orijinal',c:'#ffffff'},{k:'red',n:'Kırmızı',c:'#e5282a',h:0},{k:'org',n:'Turuncu',c:'#ff8a1f',h:.08},{k:'yel',n:'Sarı',c:'#ffd21f',h:.14},{k:'grn',n:'Yeşil',c:'#22b845',h:.36},{k:'cyn',n:'Turkuaz',c:'#17c8c8',h:.5},{k:'blu',n:'Mavi',c:'#2f7bff',h:.6},{k:'pur',n:'Mor',c:'#8a4dff',h:.74},{k:'pnk',n:'Pembe',c:'#ff4fa8',h:.92},{k:'blk',n:'Siyah',c:'#1a1c22',l:.1},{k:'wht',n:'Beyaz',c:'#f4f6fa',l:.93}];
+const _vcMat=new Map(),_hs={h:0,s:0,l:0};
+function applyColor(id){const m=models[id];if(!m||id==='ozel')return;const key=VC[id]||'',def=VCOLS.find(x=>x.k===key)||VCOLS[0];
+  const meshes=[];const walk=o=>{if(o===driver)return;if(o.isMesh)meshes.push(o);for(const c of o.children)walk(c);};walk(m.veh);walk(m.rob);
+  const okMat=mt=>mt&&(mt.isMeshStandardMaterial||mt.isMeshPhysicalMaterial)&&!(mt.emissive&&mt.emissive.getHex()>0&&mt.emissiveIntensity>.3);
+  const vol=new Map();
+  for(const me of meshes){if(!me.userData.om)me.userData.om=me.material;const om=me.userData.om,arr=Array.isArray(om)?om:[om];
+    for(const mt of arr){if(!okMat(mt))continue;mt.color.getHSL(_hs);if(_hs.s<.3||_hs.l<.14||_hs.l>.9)continue;vol.set(mt,(vol.get(mt)||0)+Math.abs(me.scale.x*me.scale.y*me.scale.z));}}
+  let main=null,mv=0;for(const [mt,v] of vol)if(v>mv){mv=v;main=mt;}
+  const mh=main?(main.color.getHSL(_hs),_hs.h):0;
+  const tint=mt=>{if(!vol.has(mt)||!def.k)return mt;const ck=mt.uuid+key;let r=_vcMat.get(ck);if(r)return r;r=mt.clone();mt.color.getHSL(_hs);
+    if(def.h!==undefined){r.color.setHSL((((_hs.h+def.h-mh)%1)+1)%1,_hs.s,_hs.l);}
+    else if(mt===main){r.color.setHSL(0,0,def.l);}
+    _vcMat.set(ck,r);return r;};
+  for(const me of meshes){const om=me.userData.om;me.material=Array.isArray(om)?om.map(tint):tint(om);}}
 const formG=()=>form==='rob'?cur.rob:cur.veh;
 const formData=()=>form==='rob'?cur.robIn:cur.veh;
 // ---- dönüşüm efektleri: flaş, halka şok dalgası, toz, kıvılcım, kamera zoom + slow-mo ----
@@ -2688,7 +1656,7 @@ const grassTex=(()=>{const N=LITE?256:512;const t=tex(N,N,(x,w,h)=>{
     wrap((ox,oy)=>{x.beginPath();x.moveTo(px+ox,py+oy);x.lineTo(px+ox+(rn()-.5)*3,py+oy-l);x.stroke();});}
 });t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(GREP,GREP);t.anisotropy=Math.min(LITE?2:4,R.capabilities.getMaxAnisotropy());return t;})();
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(GSZ,GSZ),new THREE.MeshStandardMaterial({color:C('#79c95a'),roughness:1,map:grassTex}));
-ground.rotation.x=-Math.PI/2; ground.position.y=-.18; scene.add(ground);
+ground.rotation.x=-Math.PI/2; ground.position.y=-.18; ground.receiveShadow=true; scene.add(ground);
 ground.onBeforeRender=()=>{grassTex.offset.set((ground.position.x/GSZ*GREP)%1,(-ground.position.z/GSZ*GREP)%1);};
 // ufukta düşük poly tepe silueti (kameraya göre hareket eder, sise karışır)
 // Uzak dağ silüeti: iki kat (yakın + uzak), tepe/vadi dönüşümlü, tepe doruklarında kar, tepe-taban renk geçişi (köşe rengi; doku yok)
@@ -2751,7 +1719,7 @@ function rsPlace(g){if(!RS)return;const D0=g.userData.D0,i=g.userData.rsi,o=RS.o
 function makeSeg(){
   if(!RS)rsInit();
   const g=new THREE.Group();g.userData.bends=[];g.userData.rsi=_rsN++;
-  const rb=bendable(new THREE.PlaneGeometry(22,SEG,1,10).rotateX(-Math.PI/2),M.road,0,0);g.add(rb);g.userData.bends.push(rb);
+  const rb=bendable(new THREE.PlaneGeometry(22,SEG,1,10).rotateX(-Math.PI/2),M.road,0,0);rb.receiveShadow=true;g.add(rb);g.userData.bends.push(rb);
   for(const s of[-1,1]){
     const w=bendable(new THREE.BoxGeometry(4,.3,SEG,1,1,10),M.walk,s*13,.15);g.add(w);g.userData.bends.push(w);
     const hd=bendable(new THREE.BoxGeometry(1.2,1.1,SEG*.95,1,1,10),M.hedge,s*15.7,.55);g.add(hd);g.userData.bends.push(hd);
@@ -2769,6 +1737,13 @@ function makeSeg(){
   g.userData.tun=[bendable(new THREE.CylinderGeometry(14.5,14.5,SEG,30,10,true,-PI/2,PI).rotateX(-PI/2),TUNM,0,-.3)];
   for(const[u,y]of[[-9,10.9],[-4.5,13.3],[0,13.95],[4.5,13.3],[9,10.9]])g.userData.tun.push(bendable(new THREE.BoxGeometry(.5,.25,SEG*.8,1,1,10),nm.lampD,u,y));
   g.userData.tun.forEach(m=>{m.visible=false;g.add(m);});
+  {const cm=caveMats();g.userData.cav=[bendable(new THREE.CylinderGeometry(CAVER,CAVER,SEG,32,10,true,-PI/2,PI).rotateX(-PI/2),cm.shell,0,-.3),
+    bendable(new THREE.PlaneGeometry(CAVER*2,SEG,1,10).rotateX(-Math.PI/2),cm.floor,0,-.14),
+    bendable(new THREE.PlaneGeometry(13,SEG,1,10).rotateX(-Math.PI/2),cm.water,-22,-.06),bendable(new THREE.PlaneGeometry(13,SEG,1,10).rotateX(-Math.PI/2),cm.water,22,-.06)];
+   for(const[u,y]of[[-14,26.3],[0,29.1],[14,26.3]])g.userData.cav.push(bendable(new THREE.BoxGeometry(.6,.3,SEG*.8,1,1,10),nm.lampD,u,y));
+   g.userData.cav.forEach(m=>{m.visible=false;g.add(m);});
+   g.userData.cry=[];for(let k=0;k<5;k++){const c=new THREE.Mesh(new THREE.OctahedronGeometry(1),cm.cry[k%3]);c.visible=false;g.add(c);g.userData.cry.push(c);}
+   g.userData.stal=[];for(let k=0;k<3;k++){const c=new THREE.Mesh(G.cone,cm.rock);c.visible=false;g.add(c);g.userData.stal.push(c);}}
   g.userData.nat=[];
   for(const s of[-1,1]){const n={s,m1:new THREE.Mesh(mtnGeo(),nm.mtn),m2:new THREE.Mesh(mtnGeo(),nm.mtn),c1:new THREE.Mesh(G.cone,nm.cap),c2:new THREE.Mesh(G.cone,nm.cap),
       cliff:new THREE.Mesh(G.box,nm.cliff),fall:new THREE.Mesh(G.plane,nm.water),pool:new THREE.Mesh(G.cyl,nm.pool),mist:new THREE.Mesh(G.sphL,nm.mist)};
@@ -2801,7 +1776,12 @@ function placeSeg0(g,D0){
   if(!jz){for(const m of g.userData.bends)m.visible=true;for(const t of g.userData.trees)t.visible=true;for(const x of g.userData.bush)x.visible=true;}
   // tünel + doğa (şelale/dağ)
   const inT=!jz&&inTunnel(D0+SEG/2);
-  for(const m of g.userData.tun){if(inT)bend(m,D0);m.visible=inT;}
+  const inC=inT&&inCave(D0+SEG/2);
+  for(const m of g.userData.tun){const on=inT&&!inC;if(on)bend(m,D0);m.visible=on;}
+  for(const m of g.userData.cav){if(inC)bend(m,D0);m.visible=inC;}
+  if(inC)for(const m of g.userData.bends)if(m!==g.userData.bends[0])m.visible=false;
+  for(const c of g.userData.cry){c.visible=inC;if(!inC)continue;const d=D0+rnd(3,37),sd=Math.random()<.5?-1:1;P(d,sd*rnd(16,27),_p);const r=rnd(.5,1.3);c.scale.set(r*.7,r*1.7,r*.7);c.position.set(_p.x,roadH(d)+r*.9,_p.z);c.rotation.set(rnd(-.3,.3),rnd(0,3),rnd(-.3,.3));}
+  for(const c of g.userData.stal){c.visible=inC;if(!inC)continue;const d=D0+rnd(3,37),sd=Math.random()<.5?-1:1;P(d,sd*rnd(18,28),_p);const h=rnd(3,8);c.scale.set(rnd(1.2,2.4),h,rnd(1.2,2.4));c.position.set(_p.x,roadH(d)+h/2-.3,_p.z);c.rotation.y=rnd(0,3);}
   const nat=!!TH.nature&&!jz&&!inT;
   if(inT||TH.nature)for(const h of g.userData.houses){h.body.visible=h.roof.visible=h.dome.visible=false;}
   if(inT){for(const t of g.userData.trees)t.visible=false;for(const x of g.userData.bush)x.visible=false;}
@@ -2862,11 +1842,12 @@ function setGateJunction(g,opts){const c=g.userData.tex.image;bannerJunction(c.g
 function setGateText(g,text,sub){const c=g.userData.tex.image;bannerDraw(c.getContext('2d'),c.width,c.height,text,sub);g.userData.tex.needsUpdate=true;}
 let rainbow=null,rb=null;
 const carPool=[],busPool=[],saucerPool=[],coinPool=[],ringPool=[],shieldPool=[],fuelPool=[],portalPool=[],boltPool=[],crysPool=[];let bubble=null,ghosts=[];const roadGhostMats=[];
-let nextTunnel=900,nextTowerE=1500,tGates=[],blockLane=null,tunIn=0;const keyPool=[],rockPool=[],towerEPool=[],TL=480;
+let nextTunnel=900,nextTowerE=1500,tGates=[],blockLane=null,tunIn=0;const keyPool=[],rockPool=[],towerEPool=[],TL=480,CAVEL=720;
 const inTunnel=d=>tunnels.some(t=>d>=t.d0&&d<t.d1);
+const inCave=d=>tunnels.some(t=>t.cave&&d>=t.d0&&d<t.d1);
 const inRb=(d,m)=>!!(rb&&((rb.d0&&d>rb.d0-m&&d<rb.d0+RBL+m)||(rb.pending&&d>rb.pending-m&&d<rb.pending+RBL+m)));
 const tunNear=(a,b)=>tunnels.some(t=>t.d1>a&&t.d0<b);
-let TUNM=null,NATM=null;
+let TUNM=null,NATM=null,CAVM=null,cIn=0,cInPrev=false;const CAVEF=new THREE.Color('#0a2b33');
 // dağ konisi: kenarları çentikli (yalnız içe doğru), köşe renginde taban koyu / tabaka bantları / tepe açık
 let _MTG=null;function mtnGeo(){if(_MTG)return _MTG;const g=new THREE.ConeGeometry(1,1,10,6,false),p=g.attributes.position,n=p.count,col=new Float32Array(n*3);
   const hs=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);};
@@ -2874,6 +1855,12 @@ let _MTG=null;function mtnGeo(){if(_MTG)return _MTG;const g=new THREE.ConeGeomet
     if(rr>.02&&y>-.499){const k=1-hs(aq,yq)*.2-(yq%2?.05:0);p.setX(i,x*k);p.setZ(i,z*k);}
     const t=y+.5,band=(yq%2?.9:1),v=(.74+t*.36)*band*(.92+hs(aq+3,yq)*.16);col[i*3]=v*(1+t*.05);col[i*3+1]=v;col[i*3+2]=v*(1-t*.07);}
   g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();return _MTG=g;}
+function caveMats(){if(CAVM)return CAVM;
+  CAVM={shell:new THREE.MeshStandardMaterial({map:tunTex,color:C('#8aa59d'),emissive:C('#2a5a52'),emissiveMap:tunEm,emissiveIntensity:1.15,roughness:.9,side:THREE.DoubleSide}),
+    floor:new THREE.MeshStandardMaterial({map:rockTex,color:C('#7b8c86'),emissive:C('#1d3a35'),emissiveMap:rockTex,emissiveIntensity:.7,roughness:.95}),
+    water:new THREE.MeshStandardMaterial({color:C('#1ab0d0'),emissive:C('#0a6a85'),emissiveIntensity:.9,roughness:.05,metalness:.35,transparent:true,opacity:.82,depthWrite:false}),
+    cry:[new THREE.MeshBasicMaterial({color:new THREE.Color(.4,2.1,2.4)}),new THREE.MeshBasicMaterial({color:new THREE.Color(2.0,.6,2.2)}),new THREE.MeshBasicMaterial({color:new THREE.Color(.8,2.2,1.0)})],
+    rock:new THREE.MeshStandardMaterial({color:C('#6a7a74'),emissive:C('#18302c'),emissiveIntensity:.6,roughness:1,flatShading:true})};return CAVM;}
 function natMats(){if(NATM)return NATM;
   TUNM=new THREE.MeshStandardMaterial({map:tunTex,color:C('#d0bba4'),emissive:C('#8f6c47'),emissiveMap:tunEm,emissiveIntensity:.95,roughness:.95,side:THREE.DoubleSide});
   const lt=tex(16,64,(x,w,h)=>{x.fillStyle='#2a2018';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(2,4,w-4,40);x.fillStyle='#ffe9b8';x.fillRect(5,10,w-10,28);});lt.wrapS=lt.wrapT=THREE.RepeatWrapping;lt.repeat.set(1,4);
@@ -2916,10 +1903,10 @@ function makeTGate(){const g=new THREE.Group(),rt=rockTex.clone();rt.repeat.set(
   const lr=new THREE.Mesh(new THREE.TorusGeometry(13.7,.24,6,40,PI),new THREE.MeshBasicMaterial({color:new THREE.Color(3,1.7,.6)}));lr.position.set(0,0,4.9);g.add(lr);
   const hz=tex(256,32,(x,w,h)=>{for(let i=0;i<16;i++){x.fillStyle=i%2?'#1b1b1f':'#ffc400';x.beginPath();x.moveTo(i*16,0);x.lineTo(i*16+16,0);x.lineTo(i*16+4,h);x.lineTo(i*16-12,h);x.fill();}});hz.wrapS=THREE.RepeatWrapping;hz.repeat.set(6,1);
   const ar=new THREE.Mesh(new THREE.TorusGeometry(14.8,.8,8,40,PI),new THREE.MeshStandardMaterial({map:hz,roughness:.5}));ar.position.set(0,-.3,5.1);g.add(ar);
-  const sg=new THREE.Mesh(G.plane,new THREE.MeshBasicMaterial({map:signTex('⚠ TEHLİKELİ TÜNEL','#c0151f')}));sg.scale.set(15,3.6,1);sg.position.set(0,19,5.2);g.add(sg);g.userData.sign=sg;
+  const sg=new THREE.Mesh(G.plane,new THREE.MeshBasicMaterial({map:signTex('⚠ TEHLİKELİ TÜNEL','#c0151f')}));sg.scale.set(15,3.6,1);sg.position.set(0,19,5.2);g.add(sg);g.userData.sign=sg;g.userData.mT=sg.material;g.userData.mC=new THREE.MeshBasicMaterial({map:signTex('MAĞARA · YER ALTI','#1f7a4d')});
   for(const k of[-1,1]){const l=part(g,G.sphL,new THREE.MeshBasicMaterial({color:new THREE.Color(3,.6,.2)}),[k*9,19,5.4],[.7,.7,.7]);(g.userData.blink=g.userData.blink||[]).push(l);}
   g.visible=false;scene.add(g);return g;}
-function placeTGate(d0,d1){const [a,b]=tGates;placeAt(a,d0,0);a.position.y=roadH(d0-.01);a.visible=true;a.userData.sign.visible=true;
+function placeTGate(d0,d1,cave){const [a,b]=tGates;placeAt(a,d0,0);a.position.y=roadH(d0-.01);a.visible=true;a.userData.sign.visible=true;a.userData.sign.material=cave?a.userData.mC:a.userData.mT;
   placeAt(b,d1,0);b.rotation.y+=PI;b.position.y=0;b.visible=true;b.userData.sign.visible=false;}
 const TWH=84;
 function makeTowerE(){const g=new THREE.Group(),wm=new THREE.MeshStandardMaterial({color:C('#f4f1ff'),metalness:.25,roughness:.3}),pm=new THREE.MeshStandardMaterial({color:C('#7a3cff'),emissive:C('#7a3cff'),emissiveIntensity:.7,metalness:.4,roughness:.25});
@@ -3000,7 +1987,7 @@ function buildWorld(){
   ghosts=[-1,0,1].map(dir=>{const gm=new THREE.MeshStandardMaterial({map:roadPlainTex[dir+1],roughness:.55,metalness:.1});roadGhostMats.push(gm);
     const arr=[];for(let k=0;k<8;k++){const g=new THREE.Group();g.userData.bends=[bendable(new THREE.PlaneGeometry(22,SEG,1,10).rotateX(-Math.PI/2),gm,0,dir===0?-.02:dir<0?-.06:-.10)];
     g.userData.bends.forEach(m=>g.add(m));g.visible=false;scene.add(g);arr.push(g);}return arr;});
-  for(let i=0;i<40;i++){const c=new THREE.Mesh(G.coin,M.gold);c.visible=false;scene.add(c);coinPool.push(c);}
+  for(let i=0;i<130;i++){const c=new THREE.Mesh(G.coin,M.gold);c.visible=false;scene.add(c);coinPool.push(c);}
   for(let i=0;i<4;i++){const r=new THREE.Mesh(G.ring,M.ring);r.visible=false;scene.add(r);ringPool.push(r);}
   for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,1),M.shield);m.visible=false;scene.add(m);shieldPool.push(m);}
   for(let i=0;i<5;i++)fuelPool.push(makeFuelBox());
@@ -3020,12 +2007,20 @@ function buildWorld(){
      x.globalCompositeOperation='destination-in';const gv=x.createLinearGradient(0,0,0,h);gv.addColorStop(0,'rgba(0,0,0,0)');gv.addColorStop(.05,'rgba(0,0,0,1)');gv.addColorStop(.95,'rgba(0,0,0,1)');gv.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gv;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';});
    const ft=tex(32,64,(x,w,h)=>{x.clearRect(0,0,w,h);const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
      x.globalCompositeOperation='destination-in';const ge=x.createLinearGradient(0,0,w,0);ge.addColorStop(0,'rgba(0,0,0,0)');ge.addColorStop(.5,'rgba(0,0,0,1)');ge.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=ge;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';});
-   ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(1,24);
+   ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(1,56);
    const PL=(wd,m,yo)=>{const gg=new THREE.PlaneGeometry(wd,1,1,220),me=new THREE.Mesh(gg,m);me.userData.base=gg.attributes.position.array.slice();me.userData.yo=yo;me.frustumCulled=false;me.visible=false;scene.add(me);return me;};
    rainbow=PL(8.6,new THREE.MeshBasicMaterial({map:rt,side:THREE.DoubleSide,transparent:true,opacity:.97,fog:false}),.06);
    const halo=PL(15,new THREE.MeshBasicMaterial({map:ht,color:new THREE.Color(1.5,1.55,2.1),transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}),.02);
    const flow=PL(7.6,new THREE.MeshBasicMaterial({map:ft,color:new THREE.Color(1.7,1.7,1.5),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}),.09);
-   rainbow.userData.halo=halo;rainbow.userData.flow=flow;rainbow.userData.all=[rainbow,halo,flow];[rt,ht,ft].forEach(warmTex);}
+   rainbow.userData.halo=halo;rainbow.userData.flow=flow;rainbow.userData.all=[rainbow,halo,flow];[rt,ht,ft].forEach(warmTex);
+   {const pt=tex(256,128,(x,w,h)=>{const bands=['#e8a24a','#d98a3a','#f0c27a','#c4723a','#e9b266','#b9632f','#f2cf8a','#d08040'];bands.forEach((c,i)=>{x.fillStyle=c;x.fillRect(0,i*h/8,w,h/8+1);});x.globalAlpha=.25;for(let i=0;i<40;i++){x.fillStyle=i%2?'#fff':'#5a2a10';x.beginPath();x.ellipse(Math.random()*w,Math.random()*h,18+Math.random()*30,2+Math.random()*3,0,0,6.3);x.fill();}x.globalAlpha=1;});
+    const mt=tex(128,64,(x,w,h)=>{x.fillStyle='#b9bcc4';x.fillRect(0,0,w,h);for(let i=0;i<26;i++){x.fillStyle='rgba(70,74,86,'+(.25+Math.random()*.35)+')';x.beginPath();x.arc(Math.random()*w,Math.random()*h,3+Math.random()*9,0,6.3);x.fill();}});
+    const SG=new THREE.Group();SG.visible=false;scene.add(SG);
+    const mk=(r,t,em)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,28,20),new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:em,roughness:1,metalness:0,fog:false,transparent:true,opacity:1}));m.frustumCulled=false;return m;};
+    const pl=mk(95,pt,.5),mo=mk(38,mt,.45);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(125,185,64,1),new THREE.MeshBasicMaterial({color:0xe7c88c,transparent:true,opacity:.55,side:THREE.DoubleSide,fog:false,depthWrite:false}));ring.rotation.x=PI/2-.45;ring.rotation.y=.25;pl.add(ring);
+    const UF=['#7dff6a','#ff4fd8','#4fd8ff','#ffd24f','#b46bff','#ff6a4f','#6affc8','#e8f0ff'].map((c,i)=>{const u=makeSaucer(c);u.scale.setScalar(1.3+(i%3)*.5);u.visible=false;u.frustumCulled=false;scene.add(u);return u;});
+    SG.add(pl,mo);SG.userData={pl,mo,ring,UF};window.__spaceG=SG;}}
   {const cm=new THREE.MeshStandardMaterial({color:C('#b04dff'),emissive:C('#7a1fd9'),emissiveIntensity:1.3,metalness:.3,roughness:.12,flatShading:true});
    const hm=new THREE.MeshBasicMaterial({color:new THREE.Color(1.4,.5,2.2),transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false});
    for(let i=0;i<3;i++){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),cm);m.scale.set(.75,1.25,.75);g.add(m);part(g,G.sphL,hm,[0,0,0],[1.5,1.8,1.5]);g.visible=false;scene.add(g);crysPool.push(g);}}
@@ -3110,7 +2105,7 @@ function renderHearts(){let s='';for(let i=0;i<maxH;i++)s+=`<svg viewBox="0 0 20
 function countShow(txt,go){const el=$('#count');el.innerHTML=`<span class="${go?'go':''}">${txt}</span>`;show('#count',true);}
 
 const diffK=()=>COURSE?COURSE.k:1-Math.exp(-carD/9000);
-const baseSpeed=()=>(40+55*diffK())*(TH.fx==='speed'?1.12:1);
+const baseSpeed=()=>(40+36*diffK())*(TH.fx==='speed'?1.1:1);
 const formSpd=()=>form==='rob'?1.15:1.32;
 let robU=0,jumpY=0,jumpV=0,walkPh=0,keyL=0,keyR=0;const ROBW=LANE+2.2;
 const robMode=()=>form==='rob'&&state==='race'&&!(rb&&rb.stage==='ride');
@@ -3144,9 +2139,9 @@ function carAvoid(o,dt){o.ac=(o.ac||0)-dt;if(o.ac>0)return;o.ac=.12;
 function generate(limit){
   while(genD<limit){
     const k=diffK(),d=genD,fx=TH.fx;
-    if(d>=nextTunnel&&!tw){const d0=Math.ceil((d+80)/SEG)*SEG,d1=d0+TL,near=x=>x&&x>d0-320&&x<d1+260;
-      const bad=near(jn&&jn.J)||forks.some(f=>near(f.J))||(rb&&[rb.pending,rb.d0].some(x=>x&&x>d0-TPRE-RBL-80&&x<d1+120))||(COURSE&&d1>COURSE.len-60);
-      if(!bad){tunnels=tunnels.filter(t=>t.d1>carD-200);tunnels.push({d0,d1});for(const sg of segs)if(sg.userData.D0>=d0-TPRE-SEG&&sg.userData.D0<d1+SEG)placeSeg(sg,sg.userData.D0);placeTGate(d0,d1);}
+    if(d>=nextTunnel&&!tw){const cave=Math.random()<.55,d0=Math.ceil((d+80)/SEG)*SEG,d1=d0+(cave?CAVEL:TL),near=x=>x&&x>d0-320&&x<d1+260;
+      const bad=near(jn&&jn.J)||forks.some(f=>near(f.J))||(rb&&[rb.pending,rb.d0].some(x=>x&&x>d0-TPRE-RBL-560&&x<d1+120))||(COURSE&&d1>COURSE.len-60);
+      if(!bad){tunnels=tunnels.filter(t=>t.d1>carD-200);tunnels.push({d0,d1,cave});for(const sg of segs)if(sg.userData.D0>=d0-TPRE-SEG&&sg.userData.D0<d1+SEG)placeSeg(sg,sg.userData.D0);placeTGate(d0,d1,cave);}
       nextTunnel=d+(bad?rnd(160,260):rnd(1000,1500));}
     if(d>=nextTowerE){const td=d+40;if(!inTunnel(td)&&!inTunnel(td+60)&&!inRb(td,160)&&!(jn&&Math.abs(jn.J-td)<220)&&!(COURSE&&td>COURSE.len-80)){const ln=pick([-1,0,1]);blockLane={lane:ln,d0:td-220,d1:td+40};for(let i=active.length-1;i>=0;i--){const c=active[i];if(c.t==='car'&&c.lane===ln&&c.d>td-240&&c.d<td+40){c.m.visible=false;active.splice(i,1);}}spawn({t:'tower',lane:ln,d:td,alt:0});}nextTowerE=d+rnd(1300,1900);}
     if(form==='rob'&&d>=nextZepR&&carD>60){if(spawnRoadZep(d+40))nextZepR=d+rnd(450,650);else nextZepR=d+60;}
@@ -3159,7 +2154,7 @@ function generate(limit){
       const lanes=[-1,0,1].sort(()=>Math.random()-.5);
       const nb=Math.random()<.62*k?2:1;
       const hi=d>noHiUntil&&k>.12&&Math.random()<.45*k?1:0;
-      if(inTunnel(d)){const nr=Math.random()<.5+.3*k?2:1;for(let i=0;i<nr;i++)spawn({t:'car',kind:'rock',lane:lanes[i],d:d+(i?rnd(4,14):0),alt:0,vz:0,fall:Math.random()<.55});}
+      if(inTunnel(d)&&!inCave(d)){const nr=Math.random()<.5+.3*k?2:1;for(let i=0;i<nr;i++)spawn({t:'car',kind:'rock',lane:lanes[i],d:d+(i?rnd(4,14):0),alt:0,vz:0,fall:Math.random()<.55});}
       else for(let i=0;i<nb;i++)spawn({t:'car',lane:lanes[i],d:d+(i?rnd(0,8):0),alt:0,weave:nb===1&&k>.18&&Math.random()<.45*k,vz:rnd(8,18),fly:k>.22&&Math.random()<Math.min(.4,(k-.2)*.9)});
       if(Math.random()<(fx==='coin'?.97:.7)){const fl=lanes[2],ca=Math.random()<.3?1:0;for(let j=0;j<(fx==='coin'?6:4);j++)spawn({t:'coin',lane:fl,d:d-10+j*5,alt:ca});}
       if(Math.random()<.3)spawn({t:'coin',lane:lanes[0],d:d,alt:1});
@@ -3182,14 +2177,30 @@ function showJunction(){jn.stage='shown';const ex={J:jn.J,dir:0};
   for(const s of segs)if(s.userData.D0>=jn.J){s.visible=false;rsPlace(s);}
   zoneGate.visible=true;placeAt(zoneGate,jn.J-30,0);setGateJunction(zoneGate,jn.opts);}
 // rainbow road: rises into the sky in one lane; riding it gives 100 gold + 10 diamonds and a new zone
-const RBL=520,RBH=72,rbH=t=>RBH*Math.pow(Math.sin(PI*Math.min(1,Math.max(0,t))),.8);
+const RBL=1300,RBH=300,rbSS=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x);},rbH=t=>RBH*rbSS(Math.min(t,1-t)/.32);
+const rbSp=t=>rbSS((rbH(t)-70)/(RBH-90));
 const rbW=t=>{t=Math.min(1,Math.max(0,t));return rb?(rb.sw||1)*15*Math.sin(PI*3*t)*Math.pow(Math.sin(PI*t),1.5):0;};
+
+// ---- gökkuşağı: uzay geçişi (yükseklik arttıkça gökyüzü kararır, yıldız/gezegen belirir) ----
+const SPC={top:C('#01020a'),hor:C('#0a1030'),bot:C('#03040c'),mid:C('#050818')};let spPrev=0,spUp=false;
+function spaceTick(){let sp=0;if(rb&&rb.stage==='ride'&&rb.d0){const t=(carD-rb.d0)/RBL;sp=rbSp(t);
+    if(sp>.55&&!spUp){spUp=true;popup('🚀 UZAYA ÇIKTIN!','big2');}else if(sp<.4&&spUp&&t>.5){spUp=false;popup('🌍 DÜNYAYA DÖNÜYORSUN');}}
+  else spUp=false;
+  if(sp<=0.001&&spPrev<=0.001){if(window.__spaceG&&window.__spaceG.visible)window.__spaceG.visible=false;return;}
+  skyU.top.value.copy(C(TH.top)).lerp(SPC.top,sp);skyU.hor.value.copy(C(TH.hor)).lerp(SPC.hor,sp);skyU.bot.value.copy(C(TH.bot)).lerp(SPC.bot,sp);
+  skyU.mid.value.copy(C(TH.top)).lerp(C(TH.hor),.45).lerp(SPC.mid,sp);skyU.sunK.value=(TH.night?0:(TH.snow?.5:.75))*(1-sp);
+  scene.fog.color.copy(skyU.hor.value);const nb=TH.night?70:110,fb=TH.night?470:560;scene.fog.near=nb+60*sp;scene.fog.far=fb+380*sp;
+  starPts.visible=TH.night||sp>.12;starPts.material.transparent=true;starPts.material.opacity=TH.night?1:Math.min(1,sp*1.6);starPts.material.size=2+sp*1.2;
+  const SG=window.__spaceG;if(SG){SG.visible=sp>.05;if(!SG.visible)SG.userData.UF.forEach(u=>u.visible=false);if(SG.visible&&rb&&rb.d0){P(rb.d0+RBL*.62,rb.u,_p);SG.userData.pl.position.set(_p.x+240,RBH+90,_p.z);SG.userData.mo.position.set(_p.x-170,RBH+40,_p.z-420);
+      SG.userData.UF.forEach((u,i)=>{const t0=.3+.055*i;P(rb.d0+RBL*t0+Math.sin(T*.7+i)*60,rb.u+(i%2?1:-1)*(24+(i%3)*14),_p);u.position.set(_p.x,RBH+8+(i%4)*16+Math.sin(T*1.3+i)*4,_p.z);u.rotation.y+=.025;u.rotation.z=Math.sin(T+i)*.15;u.visible=sp>.35;});
+      SG.userData.pl.rotation.y+=.0015;const o=Math.min(1,sp*1.4);SG.userData.pl.material.opacity=o;SG.userData.mo.material.opacity=o;SG.userData.ring.material.opacity=.55*o;}}
+  spPrev=sp;}
 function bendRainbow(m){const p=m.geometry.attributes.position.array,b=m.userData.base,yo=m.userData.yo;
   for(let i=0;i<p.length;i+=3){const t=b[i+1]+.5;P(rb.d0+t*RBL,rb.u+rbW(t)+b[i],_p);p[i]=_p.x;p[i+1]=rbH(t)+yo;p[i+2]=_p.z;}
   m.geometry.attributes.position.needsUpdate=true;}
 function placeRainbow(d0){rb={d0,lane:pick([-1,0,1]),stage:'wait',sw:Math.random()<.5?-1:1};rb.u=rb.lane*LANE;for(const m of rainbow.userData.all){bendRainbow(m);m.visible=true;}
   for(let i=active.length-1;i>=0;i--){const o=active[i];if(o.d>d0-30&&o.d<d0+RBL+20&&o.t!=='coin'){o.m.visible=false;active.splice(i,1);}}
-  for(let k=1;k<26;k++){const t=k/26,o=spawn({t:'coin',lane:rb.lane,d:d0+t*RBL,alt:0});if(o){o.y=rbH(t)+1.6;o.u=rb.u+rbW(t);}}}
+  for(let k=1;k<92;k++){const t=k/92,o=spawn({t:'coin',lane:rb.lane,d:d0+t*RBL,alt:0});if(o){o.y=rbH(t)+1.6;o.u=rb.u+rbW(t);}}}
 function rbSafe(){return !!(rb&&rb.d0&&(rb.stage==='ride'||(rb.stage==='done'&&carD<rb.d0+RBL+160)||(rb.stage==='wait'&&lane===rb.lane&&rb.d0-carD<60)));}
 function clearRainbow(){rb=null;if(rainbow){for(const m of rainbow.userData.all)m.visible=false;}}
 function rideRainbow(){track('rainbow');addXP(10);rb.stage='ride';coins+=100;gems+=10;crys+=15;saveGarage();alt=0;altT=0;vy=0;holding=false;
@@ -3218,7 +2229,7 @@ function startRun(cn){
   stat=combo();setVehicle(selId,'veh',false);$('#hForm').textContent='ARAÇ';
   carD=0;carU=0;vx=0;lane=0;alt=0;altT=0;carY=ALT[0];vy=0;speed=0;boostF=0;burst=0;burstFree=false;holding=false;twClear();
   maxH=stat.armor;fuel=100;coins=0;hearts=maxH;inv=0;shake=0;slow=0;shield=false;runTime=0;lowWarned=0;warnT=0;bankedAmt=0;
-  forks=[];clearRainbow();rb=COURSE?null:{pending:430};setupJunction(COURSE?1e9:J0);genD=40;nextRing=380;nextShield=1200;nextFuel=260;nextPortal=420;nextKey=350;nextZepR=0;if(typeof endBoss==='function'){endBoss();nextBoss=COURSE?1e9:2200;}keys=0;keysGot=0;keyUI();nextTunnel=COURSE?500:900;nextTowerE=COURSE?700:1500;tunnels=[];blockLane=null;tunIn=0;tGates.forEach(g=>g.visible=false);nextBolt=150;nextCrys=550;turbo=0;noHiUntil=0;
+  forks=[];clearRainbow();rb=COURSE?null:{pending:430};setupJunction(COURSE?1e9:J0);genD=40;nextRing=380;nextShield=1200;nextFuel=260;nextPortal=420;nextKey=350;nextZepR=0;if(typeof endBoss==='function'){endBoss();nextBoss=COURSE?1e9:2200;}keys=0;keysGot=0;keyUI();nextTunnel=COURSE?500:900;nextTowerE=COURSE?700:1500;tunnels=[];blockLane=null;tunIn=0;ground.visible=true;cIn=0;tGates.forEach(g=>g.visible=false);nextBolt=150;nextCrys=550;turbo=0;noHiUntil=0;
   resetWorld();clearActive();bubble.visible=false;$('#pops').innerHTML='';
   placeAt(startGate,16,0);show('#junc',false);
   spawn({t:'car',lane:-1,d:3,alt:0,rival:true});spawn({t:'car',lane:1,d:3,alt:0,rival:true});
@@ -3272,7 +2283,7 @@ let aIdx=0;
 function accRender(){
   const x=ACCS[aIdx],own=ownedA.includes(x.id),on=equip[x.slot]===x.id;
   $('#tabV').classList.remove('on');$('#tabC').classList.remove('on');$('#tabA').classList.add('on');$('#gForm').hidden=true;
-  $('#gName').textContent=x.name;$('#gDesc').textContent=x.desc+' ('+chById(selC).name+' üzerinde) · Elmasla alınır.';$('#gGold').textContent=fmt(gold);$('#gGems').textContent=fmt(gems);$('#gCrys').textContent=fmt(crys);$('#gWalletL').textContent='ELMASIN';$('#gGold2').textContent='💎 '+fmt(gems);
+  $('#gName').textContent=x.name;$('#gDesc').textContent=x.desc+' · Elmasla alınır.';$('#gGold').textContent=fmt(gold);$('#gGems').textContent=fmt(gems);$('#gCrys').textContent=fmt(crys);$('#gWalletL').textContent='ELMASIN';$('#gGold2').textContent='💎 '+fmt(gems);
   const pr=$('#gPrice');pr.textContent=own?'SENİN ✓':'💎 '+x.price;pr.className=own?'own':gems>=x.price?'ok':'no';
   const worn=ACCS.filter(a=>equip[a.slot]===a.id).map(a=>a.name).join(', ')||'Hiçbiri';
   $('#gStats').innerHTML=`<span>YER</span><div class="bonus">${SLOTN[x.slot]}</div><span>TAKILI</span><div class="bonus">${worn}</div>`;
@@ -3300,6 +2311,7 @@ function garageRender(){
   else{a.textContent='ALTIN: '+fmt(gold)+' / '+r.price;a.classList.add('dim');}
   $('#gForm').textContent=gForm==='veh'?'ROBOT ⇄':'ARAÇ ⇄';
   $('#gDots').innerHTML=ROSTER.map((x,i)=>`<i class="${i===gIdx?'on':''} ${owned.includes(x.id)?'own':''}"></i>`).join('');
+  {const cb=$('#gCols');if(own&&!r.custom){cb.hidden=false;const cur_=VC[r.id]||'';cb.innerHTML=VCOLS.map(x=>`<i data-k="${x.k}" title="${x.n}" class="${x.k===cur_?'on':''}" style="background:${x.k?x.c:'conic-gradient(#e5282a,#ffd21f,#22b845,#2f7bff,#8a4dff,#e5282a)'}"></i>`).join('');}else{cb.hidden=true;cb.innerHTML='';}}
   setVehicle(r.id,gForm);
 }
 function openGarage(){if(state!=='wpanel'&&state!=='world')garageFrom=null;aInit();bank();musicStop();engStop();clearActive();resetScene();['#menu','#hud','#result','#pause','#count','#help','#junc'].forEach(id=>show(id,false));
@@ -3315,7 +2327,8 @@ function closeRunGarage(){
   maxH=stat.armor;hearts=Math.max(1,Math.min(maxH,hearts+Math.max(0,maxH-oldMax)));renderHearts();
   $('#hForm').textContent=form==='rob'?'ROBOT':'ARAÇ';show('#hud',true);if(jn&&jn.warned&&jn.stage==='shown')show('#junc',true);
   inv=1.5;state='race';popup(stat.name.toUpperCase()+' HAZIR!');}
-$('#garageBtn').onclick=openGarage;$('#rGarage').onclick=openGarage;$('#garFix').onclick=openGarage;
+$('#garageBtn').onclick=openGarage;$('#rGarage').onclick=openGarage;
+{const eb=$('#garFix');eb.onclick=()=>{try{if(window.Android&&Android.exit){Android.exit();return;}}catch(e){}try{window.close();}catch(e){}popup('Çıkmak için uygulamayı kapat','warn');};}
 $('#hGar').onclick=openRunGarage;{let _mt=0;const mb=$('#hMenu');mb.onclick=()=>{if(AU.ctx)AU.ctx.resume();if(_mt){clearTimeout(_mt);_mt=0;mb.textContent='⌂ ANA MENÜ';toMenu();return;}mb.textContent='EMİN MİSİN?';_mt=setTimeout(()=>{_mt=0;mb.textContent='⌂ ANA MENÜ';},2500);};}$('#pGar').onclick=openRunGarage;$('#pSnd').onclick=()=>{aInit();setSound(!AU.on);$('#pSnd').textContent=AU.on?'Ses: Açık':'Ses: Kapalı';};
 $('#gBack').onclick=()=>{if(gEquipPreview){gEquipPreview=null;refreshAcc();}if(state==='pgarage'){closeRunGarage();return;}if(garageFrom==='world'){garageFrom=null;show('#garage',false);showChar(null);enterWorld();return;}show('#garage',false);showChar(null);inv=0;setVehicle(selId,'veh');menuInfo();show('#menu',true);state='menu';showChar(selC);};
 $('#gBack2').onclick=()=>$('#gBack').onclick();
@@ -3324,6 +2337,7 @@ $('#gNext').onclick=()=>{if(gTab==='acc')aIdx=(aIdx+1)%ACCS.length;else if(gTab=
 $('#tabV').onclick=()=>{gTab='veh';gForm='veh';garageRender();};
 $('#tabA').onclick=()=>{gTab='acc';garageRender();};
 $('#tabC').onclick=()=>{gTab='char';cIdx=Math.max(0,CHARS.findIndex(c=>c.id===selC));garageRender();};
+$('#gCols').addEventListener('click',e=>{const t=e.target.closest('i[data-k]');if(!t)return;const r=ROSTER[gIdx];if(!owned.includes(r.id))return;VC[r.id]=t.dataset.k;store.set('vcol',VC);sfx.coin();garageRender();});
 $('#gForm').onclick=()=>{gForm=gForm==='veh'?'rob':'veh';sfx.transform();garageRender();burstT=.6;burstM.visible=true;};
 $('#gAct').onclick=()=>{
   if(gTab==='acc'){const x=ACCS[aIdx];
@@ -3439,11 +2453,12 @@ function update(dt){
     if(fuel<25&&fuel>0){warnT-=dt;if(warnT<=0){warnT=2.5;sfx.warn();}}
     const jd=jn.stage==='shown'?jn.J-carD:999,jSlow=jd<280?.55+.45*Math.max(0,(jd-60)/220):1;
     let tv=baseSpeed()*stat.spd*formSpd()*(1+.75*boostF)*(slow>0?.55:1)*jSlow*(tw&&tw.st==='fly'?1.45:1);
+    if(!tw)tv=Math.min(tv,105*(1+.35*boostF));
     if(tw&&tw.st==='lift')tv=0;
     if(fuel<=0){tv=0;if(speed<4)gameOver('fuel');}
     speed+=(tv-speed)*Math.min(1,dt*2.2);
     const prevD=carD;carD+=speed*dt;
-    if(rb&&rb.pending&&carD>rb.pending-300){const bt=tunnels.find(t=>rb.pending+RBL+60>t.d0-TPRE&&rb.pending-60<t.d1);if(bt)rb.pending=bt.d1+160;else if(active.some(o=>(o.t==='tower'||o.t==='zepr')&&o.d>rb.pending-110&&o.d<rb.pending+RBL+110))rb.pending+=200;else placeRainbow(rb.pending);}
+    if(rb&&rb.pending&&carD>rb.pending-300){const bt=tunnels.find(t=>rb.pending+RBL+560>t.d0-TPRE&&rb.pending-60<t.d1);if(bt)rb.pending=bt.d1+160;else if(active.some(o=>(o.t==='tower'||o.t==='zepr')&&o.d>rb.pending-110&&o.d<rb.pending+RBL+110))rb.pending+=200;else placeRainbow(rb.pending);}
     if(rb&&rb.stage==='wait'){
       if(!rb.warned&&rb.d0-carD<260){rb.warned=true;popup('🌈 GÖKKUŞAĞI '+(rb.lane<0?'◀ SOL':rb.lane>0?'SAĞ ▶':'▲ ORTA')+' ŞERİTTE!','warn');}
       if(prevD<rb.d0&&carD>=rb.d0){if(!tw&&lane===rb.lane&&Math.abs(carU-rb.u)<3)rideRainbow();else rb.stage='missed';}}
@@ -3454,7 +2469,8 @@ function update(dt){
     if(jn.stage==='shown'&&!jn.warned&&jn.J-carD<420){jn.warned=true;popup('KAVŞAK! ŞERİDİNİ SEÇ','warn');sfx.warn();
       jn.opts.forEach((t,i)=>{$('#j'+i+' span').textContent=rnm(t);$('#j'+i+' em').textContent=FEAT[t.fx];});show('#junc',true);}
     if(jn.stage==='shown'&&carD>=jn.J)decideJunction();
-    if(jn.stage==='decided'&&carD>jn.hideAt){ghosts.forEach(a=>a.forEach(g=>g.visible=false));zoneGate.visible=false;setupJunction(jn.J+JINT);}
+    if(rb&&jn.stage==='far'&&!jn.warned){const rs=rb.d0||rb.pending;if(rs&&jn.J-carD>800&&jn.J>rs-60&&jn.J<rs+RBL+560)jn.J=rs+RBL+560;}
+    if(jn.stage==='decided'&&carD>jn.hideAt){ghosts.forEach(a=>a.forEach(g=>g.visible=false));zoneGate.visible=false;{let nj=jn.J+JINT;if(rb&&(rb.pending||rb.d0))nj=Math.max(nj,(rb.pending||rb.d0)+RBL+560);setupJunction(nj);}}
     generate(Math.min(carD+340,jn.stage==='decided'?carD+340:jn.J-50));
   }else if(state==='over'){speed*=Math.exp(-dt*2.5);carD+=speed*dt;}
   else if(state==='count'){
@@ -3599,19 +2615,22 @@ function update(dt){
   bossUpdate(dt);
   {const inside=state!=='menu'&&state!=='garage'&&tunnels.some(t=>carD>t.d0+3&&carD<t.d1-3);tunIn+=((inside?1:0)-tunIn)*Math.min(1,dt*3);R.toneMappingExposure=TH.exposure*(1-.45*tunIn);
     if(state==='race')for(const t of tunnels)if(!t.passed&&carD>t.d1){t.passed=1;track('tunnel');addXP(8);}
-    if(state==='race')for(const t of tunnels)if(!t.warned&&t.d0-carD<130&&t.d0>carD){t.warned=1;popup('⚠ TEHLİKELİ TÜNEL!','warn');popup('DÜŞEN TAŞLAR · YUKARI KAYDIR, ÜSTÜNDEN UÇ');sfx.whoosh&&sfx.whoosh();}
+    if(state==='race')for(const t of tunnels)if(!t.warned&&t.d0-carD<130&&t.d0>carD){t.warned=1;if(t.cave){popup('🦇 MAĞARA!','big2');popup('YER ALTINDA DEVAM · GENİŞ VE GÜVENLİ');}else{popup('⚠ TEHLİKELİ TÜNEL!','warn');popup('DÜŞEN TAŞLAR · YUKARI KAYDIR, ÜSTÜNDEN UÇ');}sfx.whoosh&&sfx.whoosh();}
+    {const cv=state!=='menu'&&state!=='garage'&&tunnels.some(t=>t.cave&&carD>t.d0+3&&carD<t.d1-3);cIn+=((cv?1:0)-cIn)*Math.min(1,dt*3);
+     if(cIn>.002||cInPrev){scene.fog.color.set(TH.hor).lerp(CAVEF,cIn*.92);const nb=TH.night?70:110,fb=TH.night?470:560;scene.fog.near=nb+(14-nb)*cIn;scene.fog.far=fb+(190-fb)*cIn;cInPrev=cIn>.002;}
+     ground.visible=!(state!=='menu'&&state!=='garage'&&tunnels.some(t=>t.cave&&carD>t.d0+10&&carD<t.d1+8));}
     tGates.forEach(g=>{if(g.visible&&g.userData.blink)g.userData.blink.forEach((l,i)=>l.visible=Math.sin(T*8+i*PI)>0);});}
-  sky.position.copy(cam.position);starPts.position.copy(cam.position);
+  sky.position.copy(cam.position);starPts.position.copy(cam.position);try{spaceTick();}catch(e){}
   if(snowPts.visible){snowPts.position.set(cam.position.x,0,cz);snowPts.rotation.y=yawAt(carD);const pa=snowPts.geometry.attributes.position,ar=pa.array,sp=(racing?speed*.5:0)+2;for(let i=0;i<ar.length;i+=3){ar[i+1]-=dt*(3+(i%7));ar[i+2]+=dt*sp;if(ar[i+1]<0)ar[i+1]+=40;if(ar[i+2]>20)ar[i+2]-=90;}pa.needsUpdate=true;}
   ground.position.set(cam.position.x,-.18,cz);
-  sun.position.set(cam.position.x+60,90,cz+40);sun.target.position.set(cam.position.x,0,cz-40);
+  sun.position.set(cam.position.x+60,90,cz+40);sun.target.position.set(cam.position.x,0,cz-40);shadowTick(dt);
   lineAmt+=((racing?.12+Math.min(1,speed/60)*.14+boostF*.74:0)-lineAmt)*Math.min(1,dt*5);
   $('#vig').style.opacity=.3+boostF*.55;
   if(AU.eng){const e=AU.eng;e.o.frequency.value=55+speed*.55+boostF*25;e.o2.frequency.value=(55+speed*.55+boostF*25)*2.01;e.f.frequency.value=600+boostF*600;e.g.gain.value=racing?.03:.01;e.nf.frequency.value=700+speed*8+boostF*2600;e.ng.gain.value=racing?.012+boostF*.11:.004;}
   netTick();netRender();
   if(++hudTick%3===0&&(racing||state==='count')){updHud();if(!$('#junc').hidden)for(let i=0;i<3;i++)$('#j'+i).classList.toggle('on',lane===i-1);}
   const inRun=racing||pg||state==='count'||state==='over'||String(state).startsWith('paused');
-  const inW=state==='world'||state==='wpanel';$('#garFix').hidden=inRun||inW||state==='garage';$('#sndBtn').hidden=inRun||inW||state==='garage';
+  const inW=state==='world'||state==='wpanel';$('#garFix').hidden=state!=='menu';$('#sndBtn').hidden=inRun||inW||state==='garage';
 }
 function loop(now){const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;if(!document.hidden&&raw<1)perfTick(raw);if(!String(state).startsWith('paused')){update(dt);drawLines(dt);}else if(rz)rzTick(dt);pLight.position.copy(pLightOff);playerRoot.localToWorld(pLight.position);R.render(scene,cam);requestAnimationFrame(loop);}
 
