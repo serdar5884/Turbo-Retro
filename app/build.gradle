@@ -4,12 +4,12 @@ def ksFile = System.getenv("KEYSTORE_FILE")
 
 android {
     namespace 'com.turboretro.game'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId "com.salihstudio.turboretro"
         minSdk 24
-        targetSdk 35
-        versionCode 57
+        targetSdk 36
+        versionCode 58
         versionName "9.2"
     }
     signingConfigs {
