@@ -9,8 +9,8 @@ android {
         applicationId "com.salihstudio.turboretro"
         minSdk 24
         targetSdk 36
-        versionCode 58
-        versionName "9.2"
+        versionCode 59
+        versionName "9.3"
     }
     signingConfigs {
         if (ksFile) {
